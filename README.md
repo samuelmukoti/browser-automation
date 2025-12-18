@@ -2,28 +2,57 @@
 
 MCP server that automates a **local, already-logged-in Chrome** (via the Chrome DevTools Protocol) with **human-in-the-loop (HITL)** pause/resume and **safety confirmations** for sensitive actions. Includes an optional Playwright path for deterministic runs.
 
+### Tested Platforms
+
+| Platform | Status | Notes |
+|----------|--------|-------|
+| WhatsApp Web | ✅ Working | Read/send messages via CDP mouse events |
+| LinkedIn | ✅ Working | Profile extraction, activity feeds |
+| Facebook Ads Manager | ✅ Working | Dashboard analysis, audience config |
+| Google Search | ⚠️ Partial | CDP works; Playwright blocked by CAPTCHA |
+
 ### Prereqs
 
 - Bun installed
-- Chrome started with remote debugging enabled (keeps your existing profile/session):
-  - macOS example:
-    - `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="$HOME/Library/Application Support/Google/Chrome"`
+- Chrome installed
 
-### Run
+### Quick Start
 
-- `bun run start`
+**Step 1: Start Chrome with remote debugging**
+
+```bash
+# Use the helper script
+bash scripts/start-chrome.sh
+
+# Or manually (macOS - uses your existing profile with logged-in sessions)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --remote-debugging-port=9222 \
+  --user-data-dir="$HOME/Library/Application Support/Google/Chrome"
+```
+
+**Step 2: Run the MCP server** (in another terminal)
+
+```bash
+bun run start:server
+```
 
 This server speaks MCP over **stdio**.
 
-### Smoke test (no browser required)
+### Commands
 
-- `bun test`
-- `bash scripts/mcp-smoke.sh`
+```bash
+# Start Chrome with remote debugging
+bash scripts/start-chrome.sh
 
-### DevTools demo (requires Chrome)
+# Run MCP server (requires Chrome already running)
+bun run start:server
 
-- Start Chrome with remote debugging (see “Prereqs” above)
-- `bash scripts/mcp-devtools-demo.sh`
+# Development mode with watch
+bun run dev
+
+# Run tests (no browser required)
+bun test
+```
 
 ### Configure
 
@@ -56,3 +85,15 @@ Environment variables:
 ### Logs
 
 Each run writes `logs/<runId>.jsonl` with tool calls/results and HITL/safety events (with basic redaction).
+
+### Troubleshooting (Chrome debugging port)
+
+If Chrome remote debugging isn't available:
+
+- Make sure Chrome is started with `--remote-debugging-port=9222`
+- Fully quit Chrome (Cmd+Q) first if it's already running; macOS may ignore the flag otherwise
+- Check that the port is accessible: `curl http://127.0.0.1:9222/json/version`
+
+### Version
+
+Current version: **0.2.0** - See [CHANGELOG.md](CHANGELOG.md) for details.

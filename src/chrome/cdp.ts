@@ -33,8 +33,8 @@ function baseUrl(url: string): string {
   return url.replace(/\/+$/, "");
 }
 
-async function fetchJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, init);
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
   return (await res.json()) as T;
 }
@@ -72,7 +72,10 @@ export class ChromeCdpSession {
     const base = baseUrl(opts.browserUrl);
     let target: ChromeTargetInfo;
     if (opts.target === "newTab") {
-      const created = await fetchJson<ChromeTargetInfo>(`${base}/json/new?${encodeURIComponent(opts.url ?? "about:blank")}`);
+      const created = await fetchJson<ChromeTargetInfo>(
+        `${base}/json/new?${encodeURIComponent(opts.url ?? "about:blank")}`,
+        { method: "PUT" },
+      );
       target = created;
     } else {
       const list = await fetchJson<ChromeTargetInfo[]>(`${base}/json/list`);

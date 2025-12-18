@@ -1,4 +1,40 @@
-logs/
-dist/
-.DS_Store
+# Dependencies
 node_modules/
+
+# Build output
+dist/
+
+# Logs
+logs/
+*.log
+chrome-launch.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Chrome profiles (contain sensitive session data)
+.chrome-profile/
+.chrome-profile-*/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary files
+.tmp-tests/
+*.tmp
+
+# Bun
+bun.lock
+
+# Test artifacts
+coverage/
+.nyc_output/

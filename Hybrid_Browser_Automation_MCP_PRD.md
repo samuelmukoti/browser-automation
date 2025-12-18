@@ -221,7 +221,6 @@ Even if the client can connect to multiple MCP servers, an orchestrator provides
   - **Strict**: only drafting/summarizing; never publish/send automatically
   - **Standard**: publish/send with explicit user confirmation
   - **Developer**: expanded tooling for debugging and test environments
-
 ---
 
 ## 12. Tooling Design (MCP Tool Surface)
